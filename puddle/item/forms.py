@@ -18,6 +18,7 @@ class NewItemForm(forms.ModelForm):
                 'class': INPUT_CLASSES
             }),
             'price': forms.TextInput(attrs={
+
                 'class': INPUT_CLASSES
             }),
             'image': forms.FileInput(attrs={
