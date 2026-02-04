@@ -1,6 +1,17 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
+
+class LoginForm(AuthenticationForm):
+    email = forms.CharField(widget=forms.EmailInput(attrs={
+        'placeholder': ' Seu email',
+        'class': 'w-full py-4 px-6 rounded-xl',
+    }))
+
+    password = forms.CharField(widget=forms.PasswordInput(attrs={
+        'placeholder': ' Sua senha',
+        'class': 'w-full py-4 px-6 rounded-xl',
+    }))
 
 class SignupForm(UserCreationForm):
     class Meta:
