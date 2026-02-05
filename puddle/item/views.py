@@ -1,7 +1,9 @@
 from django.contrib.auth.decorators import login_required
+from django.db.models import Q
 from django.shortcuts import render, get_object_or_404, redirect
 from .forms import NewItemForm, EditItemForm
-from .models import Item
+from .models import Item, Categorias
+
 
 def detail(request, pk):
     item = get_object_or_404(Item, pk=pk)
@@ -58,8 +60,20 @@ def delete(request, pk):
     return redirect('dashboard:index')
 
 def items(request):
+    query = request.GET.get('query', '')
+    categoria_id = request.GET.get('categoria', 0)
+    categorias = Categorias.objects.all()
     items = Item.objects.filter(is_sold=False)
+
+    if categoria_id:
+        items = items.filter(categorias_id=categoria_id)
+
+    if query:
+        items = items.filter(Q(name__icontains=query) | Q(description__icontains=query))
 
     return render(request, 'item/items.html', {
         'items': items,
+        'query': query,
+        'categorias': categorias,
+        'categoria_id': int(categoria_id),
     })
