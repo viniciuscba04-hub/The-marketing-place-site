@@ -4,6 +4,7 @@ from django.conf.urls.static import static
 from django.conf import settings
 
 urlpatterns = [
+    path('inbox/', include('conversation.urls')),
     path('dashboard/', include('dashboard.urls')),
     path('items/', include('item.urls')),
     path('', include('core.urls')),
