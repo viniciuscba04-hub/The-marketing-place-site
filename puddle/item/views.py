@@ -56,3 +56,10 @@ def delete(request, pk):
     item.delete()
 
     return redirect('dashboard:index')
+
+def items(request):
+    items = Item.objects.filter(is_sold=False)
+
+    return render(request, 'item/items.html', {
+        'items': items,
+    })
